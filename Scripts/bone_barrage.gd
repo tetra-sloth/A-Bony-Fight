@@ -20,13 +20,16 @@ func _process(delta: float) -> void:
 
 
 func _on_animation_player_animation_finished(anim_name: StringName) -> void:
-	get_tree().get_first_node_in_group("Boss").reset()
+	if get_tree().get_nodes_in_group("Boss").size() > 0:
+		get_tree().get_first_node_in_group("Boss").reset()
 	self.queue_free()
 
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Player") and !is_hit:
+		$CollisionShape2D.disabled = true
 		is_blocking = true
+		get_tree().get_first_node_in_group("Core").hit()
 
 
 func _on_body_exited(body: Node2D) -> void:

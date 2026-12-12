@@ -30,7 +30,8 @@ func _on_body_entered(body: Node2D) -> void:
 		audio.play()
 		can_move = false
 		await get_tree().create_timer(0.1).timeout
-		get_tree().get_first_node_in_group("Boss").reset()
+		if get_tree().get_nodes_in_group("Boss").size() > 0:
+			get_tree().get_first_node_in_group("Boss").reset()
 		self.queue_free()
 		
 
@@ -38,5 +39,6 @@ func _on_body_entered(body: Node2D) -> void:
 func _on_area_entered(area: Area2D) -> void:
 	if area.is_in_group("Core"):
 		get_tree().get_first_node_in_group("Core").hit()
-		get_tree().get_first_node_in_group("Boss").reset()
+		if get_tree().get_nodes_in_group("Boss").size() > 0:
+			get_tree().get_first_node_in_group("Boss").reset()
 		self.queue_free()

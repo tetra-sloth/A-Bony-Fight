@@ -14,6 +14,7 @@ func hit():
 	splatter.visible = true
 	splatter.play("default")
 	anim.play("hitflash")
+	GlobalVariables.hp -= 1
 
 
 func _on_hurt_animation_finished() -> void:

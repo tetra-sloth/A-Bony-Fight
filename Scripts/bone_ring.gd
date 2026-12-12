@@ -18,7 +18,8 @@ func _ready() -> void:
 	tween.tween_property(self, "scale", Vector2(0.3, 0.3), 1.0).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_CUBIC)
 	audio.play()
 	await tween.finished
-	get_tree().get_first_node_in_group("Boss").reset()
+	if get_tree().get_nodes_in_group("Boss").size() > 0:
+		get_tree().get_first_node_in_group("Boss").reset()
 	self.queue_free()
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -27,7 +28,8 @@ func _process(delta: float) -> void:
 
 
 func _on_animation_player_animation_finished(anim_name: StringName) -> void:
-	get_tree().get_first_node_in_group("Boss").reset()
+	if get_tree().get_nodes_in_group("Boss").size() > 0:
+		get_tree().get_first_node_in_group("Boss").reset()
 	self.queue_free()
 
 
@@ -39,7 +41,8 @@ func _on_body_entered(body: Node2D) -> void:
 		anim.play("hitflash")
 		tween.kill()
 		await anim.animation_finished
-		get_tree().get_first_node_in_group("Boss").reset()
+		if get_tree().get_nodes_in_group("Boss").size() > 0:
+			get_tree().get_first_node_in_group("Boss").reset()
 		self.queue_free()
 
 

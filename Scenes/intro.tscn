@@ -1,8 +1,11 @@
 [gd_scene format=3 uid="uid://du6dbajlit0n4"]
 
 [ext_resource type="Shader" uid="uid://du5d6vr8l711" path="res://Shaders/CRT(no scan lines).gdshader" id="1_alxvg"]
+[ext_resource type="Script" uid="uid://ba7gwksaajqod" path="res://Scripts/intro.gd" id="1_rsiac"]
 [ext_resource type="Script" uid="uid://cq8ui65dljcss" path="res://Scripts/crt.gd" id="2_geirw"]
 [ext_resource type="PackedScene" uid="uid://blhi8x5ut2a7m" path="res://Scenes/camera.tscn" id="3_hwjxs"]
+[ext_resource type="Texture2D" uid="uid://dyyjd3dqng3w4" path="res://Assets/a_bone_fight.png" id="4_geirw"]
+[ext_resource type="FontFile" uid="uid://deyujpxrbrl0b" path="res://Fonts/TyePaloon-m12m.ttf" id="5_hwjxs"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_alxvg"]
 viewport_path = NodePath("SubViewport")
@@ -17,7 +20,69 @@ shader_parameter/color_offset = 0.0
 shader_parameter/mask_brightness = 1.0
 shader_parameter/aspect = 0.75
 
+[sub_resource type="Animation" id="Animation_rsiac"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SubViewport/text:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-16, -100)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SubViewport/ABoneFight:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(182, 463)]
+}
+
+[sub_resource type="Animation" id="Animation_3bmuq"]
+resource_name = "default"
+length = 1.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SubViewport/text:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(70, -100), Vector2(70, 20)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SubViewport/ABoneFight:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(260, 700), Vector2(260, 700), Vector2(260, 201)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_nn7w8"]
+_data = {
+&"RESET": SubResource("Animation_rsiac"),
+&"default": SubResource("Animation_3bmuq")
+}
+
 [node name="Intro" type="Node2D" unique_id=1206065485]
+script = ExtResource("1_rsiac")
 
 [node name="CRT" type="ColorRect" parent="." unique_id=1212938582 node_paths=PackedStringArray("subviewport_node")]
 material = SubResource("ShaderMaterial_geirw")
@@ -35,5 +100,29 @@ offset_right = 802.0
 offset_bottom = 830.0
 color = Color(0.05882353, 0.0627451, 0.09019608, 1)
 
+[node name="text" type="RichTextLabel" parent="SubViewport" unique_id=1805557998]
+z_index = 500
+offset_left = -16.0
+offset_top = -100.0
+offset_right = 387.0
+offset_bottom = -20.0
+theme_override_fonts/normal_font = ExtResource("5_hwjxs")
+theme_override_font_sizes/normal_font_size = 29
+bbcode_enabled = true
+text = "[pulse freq=0.8 color=#8b000080 ease=-2.0]TetraSloth Presents[/pulse]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ABoneFight" type="Sprite2D" parent="SubViewport" unique_id=368719946]
+position = Vector2(182, 463)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("4_geirw")
+
 [node name="Camera" parent="." unique_id=970803550 instance=ExtResource("3_hwjxs")]
 position = Vector2(180, 180)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1815897466]
+libraries/ = SubResource("AnimationLibrary_nn7w8")
+autoplay = &"default"
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

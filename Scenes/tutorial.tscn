@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://dr7nblerdwibd"]
+
+[ext_resource type="Texture2D" uid="uid://rceno4e1k0gc" path="res://Assets/tutorial_1.png" id="1_ka2pi"]
+[ext_resource type="Shader" uid="uid://du5d6vr8l711" path="res://Shaders/CRT(no scan lines).gdshader" id="1_omtrn"]
+[ext_resource type="Script" uid="uid://drspqyktrkntw" path="res://Scripts/tutorial.gd" id="1_p8jf4"]
+[ext_resource type="Script" uid="uid://cq8ui65dljcss" path="res://Scripts/crt.gd" id="2_i6t4g"]
+[ext_resource type="FontFile" uid="uid://deyujpxrbrl0b" path="res://Fonts/TyePaloon-m12m.ttf" id="4_i6t4g"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_utshk"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_s7rlf"]
+resource_local_to_scene = true
+shader = ExtResource("1_omtrn")
+shader_parameter/tex = SubResource("ViewportTexture_utshk")
+shader_parameter/mask_type = 5
+shader_parameter/curve = 0.0
+shader_parameter/color_offset = 0.0
+shader_parameter/mask_brightness = 1.0
+shader_parameter/aspect = 0.75
+
+[node name="Tutorial" type="Node2D" unique_id=624463750]
+script = ExtResource("1_p8jf4")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1317678381 node_paths=PackedStringArray("subviewport_node")]
+material = SubResource("ShaderMaterial_s7rlf")
+offset_right = 360.0
+offset_bottom = 360.0
+script = ExtResource("2_i6t4g")
+subviewport_node = NodePath("../SubViewport")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=2096413434]
+size = Vector2i(360, 360)
+
+[node name="Tutorial1" type="Sprite2D" parent="SubViewport" unique_id=1121629275]
+position = Vector2(180, 180)
+texture = ExtResource("1_ka2pi")
+
+[node name="text" type="RichTextLabel" parent="SubViewport" unique_id=1039462748]
+z_index = 500
+offset_left = 107.0
+offset_top = 322.0
+offset_right = 258.0
+offset_bottom = 354.0
+theme_override_fonts/normal_font = ExtResource("4_i6t4g")
+theme_override_font_sizes/normal_font_size = 14
+bbcode_enabled = true
+text = "[pulse]Press Space to continue[/pulse]"
+horizontal_alignment = 1
+vertical_alignment = 1

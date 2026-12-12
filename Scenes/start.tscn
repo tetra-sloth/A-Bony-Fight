@@ -340,3 +340,5 @@ color = Color(0.05882353, 0.0627451, 0.09019608, 1)
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=246970960]
 libraries/ = SubResource("AnimationLibrary_iceld")
 autoplay = &"default"
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
