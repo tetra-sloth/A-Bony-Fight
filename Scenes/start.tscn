@@ -335,7 +335,7 @@ offset_left = -18.0
 offset_top = -20.0
 offset_right = 382.0
 offset_bottom = 377.0
-color = Color(0.0606495, 0.061753765, 0.091329254, 1)
+color = Color(0.05882353, 0.0627451, 0.09019608, 1)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=246970960]
 libraries/ = SubResource("AnimationLibrary_iceld")

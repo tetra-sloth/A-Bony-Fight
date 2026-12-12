@@ -3,12 +3,65 @@
 [ext_resource type="Texture2D" uid="uid://bmovbfadebf5v" path="res://Assets/skeleton_placeholder.png" id="1_0154r"]
 [ext_resource type="Script" uid="uid://dtld7wi1bn2k7" path="res://Scripts/boss.gd" id="1_wwfse"]
 [ext_resource type="Texture2D" uid="uid://3nba1ytando6" path="res://Assets/hand_open_close.png" id="3_cxrok"]
+[ext_resource type="Texture2D" uid="uid://cy5vy05oqi6p4" path="res://Assets/finale.png" id="3_mh6p8"]
 [ext_resource type="Texture2D" uid="uid://br81e25gxhwwl" path="res://Assets/shoot.png" id="3_ukjjc"]
 [ext_resource type="AudioStream" uid="uid://rfcs7ibcw153" path="res://Audio/shoot.wav" id="5_n725y"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ukjjc"]
 atlas = ExtResource("1_0154r")
 region = Rect2(0, 0, 300, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pfkk2"]
+atlas = ExtResource("3_mh6p8")
+region = Rect2(0, 0, 300, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uye1q"]
+atlas = ExtResource("3_mh6p8")
+region = Rect2(300, 0, 300, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wbwar"]
+atlas = ExtResource("3_mh6p8")
+region = Rect2(600, 0, 300, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k85sf"]
+atlas = ExtResource("3_mh6p8")
+region = Rect2(900, 0, 300, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ox38k"]
+atlas = ExtResource("3_mh6p8")
+region = Rect2(1200, 0, 300, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lp2t7"]
+atlas = ExtResource("3_mh6p8")
+region = Rect2(1500, 0, 300, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_skdhm"]
+atlas = ExtResource("3_mh6p8")
+region = Rect2(0, 300, 300, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aanve"]
+atlas = ExtResource("3_mh6p8")
+region = Rect2(300, 300, 300, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vo53g"]
+atlas = ExtResource("3_mh6p8")
+region = Rect2(600, 300, 300, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2h4ey"]
+atlas = ExtResource("3_mh6p8")
+region = Rect2(900, 300, 300, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ijygn"]
+atlas = ExtResource("3_mh6p8")
+region = Rect2(1200, 300, 300, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_37v2q"]
+atlas = ExtResource("3_mh6p8")
+region = Rect2(1500, 300, 300, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ku0fy"]
+atlas = ExtResource("3_mh6p8")
+region = Rect2(0, 600, 300, 300)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r0blv"]
 atlas = ExtResource("3_ukjjc")
@@ -94,6 +147,50 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_pfkk2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uye1q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wbwar")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k85sf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ox38k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lp2t7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_skdhm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aanve")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vo53g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2h4ey")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ijygn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_37v2q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ku0fy")
+}],
+"loop": 0,
+"name": &"final",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_r0blv")
 }, {
 "duration": 1.0,
@@ -157,10 +254,75 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="Boss" type="Area2D" unique_id=1702372058 node_paths=PackedStringArray("audio", "gun_point_no_flip", "gun_point_flip", "gun_position", "regular_position")]
-z_index = 12
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s7wsd"]
+size = Vector2(61, 84)
+
+[sub_resource type="Animation" id="Animation_mh6p8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:offset")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_qtle2"]
+resource_name = "red_flash"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.49999997, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.6745098, 0, 0, 1), Color(1, 1, 1, 1), Color(0.6745098, 0, 0, 1), Color(1, 1, 1, 1), Color(0.6745098, 0, 0, 1), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:offset")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.6, 0.8, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(20, 0), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_yq25j"]
+_data = {
+&"RESET": SubResource("Animation_mh6p8"),
+&"red_flash": SubResource("Animation_qtle2")
+}
+
+[node name="Boss" type="Area2D" unique_id=1702372058 node_paths=PackedStringArray("audio", "anim", "collider", "gun_point_no_flip", "gun_point_flip", "gun_position", "regular_position")]
+z_index = 700
 script = ExtResource("1_wwfse")
 audio = NodePath("AudioStreamPlayer")
+anim = NodePath("AnimationPlayer")
+collider = NodePath("CollisionShape2D")
 gun_point_no_flip = NodePath("non_flip")
 gun_point_flip = NodePath("flip")
 gun_position = NodePath("gun_pos")
@@ -170,9 +332,10 @@ regular_position = NodePath("reg_pos")
 position = Vector2(0, -25)
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_s7wsd")
-animation = &"gun"
+animation = &"final"
 autoplay = "open"
-frame_progress = 0.0062600803
+frame = 12
+frame_progress = 1.0
 
 [node name="gun_pos" type="Marker2D" parent="." unique_id=1320875638]
 position = Vector2(1.5987212e-13, -30)
@@ -199,4 +362,14 @@ autostart = true
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1784369094]
 stream = ExtResource("5_n725y")
 
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=919352066]
+position = Vector2(5.5, -12)
+shape = SubResource("RectangleShape2D_s7wsd")
+disabled = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1295376247]
+libraries/ = SubResource("AnimationLibrary_yq25j")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="timeout" from="Tests" to="." method="_on_timer_timeout"]

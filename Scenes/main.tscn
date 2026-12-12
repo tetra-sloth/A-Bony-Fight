@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://b6t5p6rthxxaj" path="res://Scenes/heart.tscn" id="8_344ge"]
 [ext_resource type="Texture2D" uid="uid://dc3ynuqqpybyv" path="res://Assets/empty_bone.png" id="9_hptm8"]
 [ext_resource type="Texture2D" uid="uid://cqg2g77eeua8e" path="res://Assets/filled_bone.png" id="10_d1ilt"]
+[ext_resource type="FontFile" uid="uid://deyujpxrbrl0b" path="res://Fonts/TyePaloon-m12m.ttf" id="12_6iyac"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_0cvp5"]
 viewport_path = NodePath("SubViewport")
@@ -37,9 +38,230 @@ shader_parameter/motion_strength = 0.007
 shader_parameter/motion_speed1 = 0.03
 shader_parameter/motion_speed2 = 0.015
 
-[node name="Main" type="Node2D" unique_id=371546970 node_paths=PackedStringArray("health_bar")]
+[sub_resource type="Animation" id="Animation_fdnlq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SubViewport/POSTER:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.05882353, 0.0627451, 0.09019608, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SubViewport/TextureProgressBar:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SubViewport/Boss:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SubViewport/Paddle:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("SubViewport/Win:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(74, -172)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("SubViewport/Heart:modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("SubViewport/Lose:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(83, -186)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("SubViewport/Retry:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 407)]
+}
+
+[sub_resource type="Animation" id="Animation_6iyac"]
+resource_name = "loose"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SubViewport/POSTER:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.05882353, 0.0627451, 0.09019608, 0), Color(0.05882353, 0.0627451, 0.09019608, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SubViewport/Heart:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0009999999, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SubViewport/Lose:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(83, -186), Vector2(83, -186), Vector2(83, 56)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SubViewport/Retry:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.7, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 407), Vector2(0, 407), Vector2(0, 276)]
+}
+
+[sub_resource type="Animation" id="Animation_jkdf5"]
+resource_name = "win"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SubViewport/POSTER:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.05882353, 0.0627451, 0.09019608, 0), Color(0.05882353, 0.0627451, 0.09019608, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SubViewport/TextureProgressBar:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SubViewport/Boss:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SubViewport/Paddle:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("SubViewport/Win:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(74, -172), Vector2(74, -172), Vector2(74, 51)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wsu2k"]
+_data = {
+&"RESET": SubResource("Animation_fdnlq"),
+&"loose": SubResource("Animation_6iyac"),
+&"win": SubResource("Animation_jkdf5")
+}
+
+[node name="Main" type="Node2D" unique_id=371546970 node_paths=PackedStringArray("health_bar", "anim")]
 script = ExtResource("1_d1ilt")
 health_bar = NodePath("SubViewport/TextureProgressBar")
+anim = NodePath("AnimationPlayer")
 
 [node name="CRT" type="ColorRect" parent="." unique_id=485899941 node_paths=PackedStringArray("subviewport_node")]
 material = SubResource("ShaderMaterial_s7wsd")
@@ -60,6 +282,18 @@ offset_bottom = 511.0
 
 [node name="Camera" parent="SubViewport" unique_id=970803550 instance=ExtResource("2_bo1nx")]
 position = Vector2(180, 180)
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="SubViewport" unique_id=1459146084]
+offset_left = 9.0
+offset_top = 257.0
+offset_right = 39.0
+offset_bottom = 352.0
+max_value = 300.0
+value = 229.0
+fill_mode = 3
+nine_patch_stretch = true
+texture_under = ExtResource("9_hptm8")
+texture_progress = ExtResource("10_d1ilt")
 
 [node name="Paddle" parent="SubViewport" unique_id=1842957477 instance=ExtResource("1_jjgbg")]
 position = Vector2(180, 180)
@@ -95,26 +329,69 @@ target_position = Vector2(0, 500)
 collision_mask = 32768
 script = ExtResource("5_21xkr")
 
+[node name="POSTER" type="ColorRect" parent="SubViewport" unique_id=168221516]
+z_index = 100
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05882353, 0.0627451, 0.09019608, 0)
+
 [node name="Heart" parent="SubViewport" unique_id=874498514 node_paths=PackedStringArray("camera") groups=["Core"] instance=ExtResource("8_344ge")]
 position = Vector2(180, 180)
 camera = NodePath("../Camera")
 
-[node name="Boss" parent="SubViewport" unique_id=1702372058 node_paths=PackedStringArray("camera", "left", "right", "up", "down") groups=["Boss"] instance=ExtResource("3_8gbba")]
+[node name="Boss" parent="SubViewport" unique_id=1702372058 node_paths=PackedStringArray("final_point", "camera", "scene_handler", "left", "right", "up", "down") groups=["Boss"] instance=ExtResource("3_8gbba")]
 position = Vector2(180, 357)
+final_point = NodePath("../../Final")
 camera = NodePath("../Camera")
+scene_handler = NodePath("../..")
 left = NodePath("../Position Tracker/LEFT")
 right = NodePath("../Position Tracker/RIGHT")
 up = NodePath("../Position Tracker/UP")
 down = NodePath("../Position Tracker/DOWN")
 
-[node name="TextureProgressBar" type="TextureProgressBar" parent="SubViewport" unique_id=1459146084]
-offset_left = 9.0
-offset_top = 257.0
-offset_right = 39.0
-offset_bottom = 352.0
-max_value = 300.0
-value = 229.0
-fill_mode = 3
-nine_patch_stretch = true
-texture_under = ExtResource("9_hptm8")
-texture_progress = ExtResource("10_d1ilt")
+[node name="Win" type="RichTextLabel" parent="SubViewport" unique_id=1632736698]
+z_index = 500
+offset_left = 74.0
+offset_top = -172.0
+offset_right = 284.0
+offset_bottom = -98.0
+theme_override_fonts/normal_font = ExtResource("12_6iyac")
+theme_override_font_sizes/normal_font_size = 35
+bbcode_enabled = true
+text = "[wave amp=50.0 freq=5.0]YOU WIN![/wave]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Lose" type="RichTextLabel" parent="SubViewport" unique_id=875341934]
+z_index = 500
+offset_left = 83.0
+offset_top = -186.0
+offset_right = 293.0
+offset_bottom = -112.0
+theme_override_fonts/normal_font = ExtResource("12_6iyac")
+theme_override_font_sizes/normal_font_size = 35
+bbcode_enabled = true
+text = "[pulse freq=10.0]YOU LOSE![/pulse]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Retry" type="RichTextLabel" parent="SubViewport" unique_id=2014425918]
+z_index = 500
+offset_top = 407.0
+offset_right = 360.0
+offset_bottom = 465.0
+theme_override_fonts/normal_font = ExtResource("12_6iyac")
+theme_override_font_sizes/normal_font_size = 23
+bbcode_enabled = true
+text = "Press R to retry"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Final" type="Marker2D" parent="." unique_id=1136609364]
+position = Vector2(300, 180)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1701128212]
+libraries/ = SubResource("AnimationLibrary_wsu2k")

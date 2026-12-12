@@ -1,6 +1,10 @@
 extends Area2D
 
+@export var final_point : Marker2D
+
 @export var camera : Camera2D
+
+@export var scene_handler : Node2D
 
 @export var left: RayCast2D
 @export var right: RayCast2D
@@ -8,6 +12,9 @@ extends Area2D
 @export var down: RayCast2D
 
 @export var audio: AudioStreamPlayer
+@export var anim: AnimationPlayer
+
+@export var collider: CollisionShape2D
 
 @export var gun_point_no_flip : Marker2D
 @export var gun_point_flip : Marker2D
@@ -18,10 +25,15 @@ extends Area2D
 @onready var actual_gun_point := gun_point_no_flip
 @onready var rays := [left, right, up, down]
 
+@onready var can_move := false
+
+const speed := 600.0
+
 enum States {
 
 	Idle,
-	Attacking
+	Attacking,
+	Ending
 
 }
 
@@ -39,6 +51,7 @@ var attack_weights := {"projectile": 30000,
 						"barrage": 60000}
 
 func _ready() -> void:
+	#finale()
 	boss_spawn = {
 		#left: Vector2(-360, 0),
 		#right: Vector2(360, 0),
@@ -54,6 +67,11 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	update_rays()
+	if can_move:
+		global_position = global_position.move_toward(Vector2(180, 180), speed * delta)
+
+	# if GlobalVariables.health <= 0.0:
+	# 	finale()
 
 
 func move():
@@ -140,6 +158,24 @@ func _on_timer_timeout() -> void:
 		# bone_ring()
 	#spawn_projectile()
 
+func finale():
+	#print("hi")
+	set_state(States.Ending)
+	self.visible = false
+	self.global_position = final_point.global_position
+	# $AnimatedSprite2D.rotation = deg_to_rad(0)
+	# $AnimatedSprite2D.flip_v = false
+	$AnimatedSprite2D.scale = Vector2(0.5, 0.5)
+	$AnimatedSprite2D.animation = "final"
+	self.visible = true
+	$AnimatedSprite2D.play()
+	await $AnimatedSprite2D.animation_finished
+	collider.disabled = false
+	anim.play("red_flash")
+	camera.shake(10.0, 2.0)
+	await anim.animation_finished
+	can_move = true
+
 func check_state(check : States):
 	return state == check
 
@@ -151,6 +187,28 @@ func reset():
 	$AnimatedSprite2D.scale = Vector2(0.5, 0.5)
 	$AnimatedSprite2D.animation = "open"
 	$AnimatedSprite2D.position = regular_position.position
+	self.rotation = deg_to_rad(0)
 	$AnimatedSprite2D.rotation = deg_to_rad(0)
 	$AnimatedSprite2D.flip_v = false
-	state = States.Idle
+	if GlobalVariables.health <= 0.0:
+		await get_tree().create_timer(0.2).timeout
+		finale()
+	else:
+		await get_tree().create_timer(0.3).timeout
+		state = States.Idle
+
+
+func _on_body_entered(body: Node2D) -> void:
+	if body.is_in_group("Player"):
+		can_move = false
+		camera.shake(20.0, 2.0)
+		await get_tree().create_timer(0.5).timeout
+		scene_handler.win()
+
+
+func _on_area_entered(area: Area2D) -> void:
+	if area.is_in_group("Core"):
+		can_move = false
+		camera.shake(20.0, 2.0)
+		await get_tree().create_timer(0.5).timeout
+		scene_handler.lose()

@@ -7,7 +7,11 @@ extends Area2D
 
 @onready var tween : Tween
 
+const audio1 := preload("res://Audio/ring.wav")
+const audio2 := preload("res://Audio/ring2.wav")
+
 func _ready() -> void:
+	audio.stream = audio1
 	self.scale = Vector2(0.8, 0.8) #for some reason it doesnt work unless manually set
 	tween = get_tree().create_tween()
 	self.rotation = randi_range(-360, 360)
@@ -30,6 +34,8 @@ func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Player"):
 		camera.shake(4.0, 10.0)
+		audio.stream = audio2
+		audio.play()
 		anim.play("hitflash")
 		tween.kill()
 		await anim.animation_finished
