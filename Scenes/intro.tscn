@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://du6dbajlit0n4"]
+
+[ext_resource type="Shader" uid="uid://du5d6vr8l711" path="res://Shaders/CRT(no scan lines).gdshader" id="1_alxvg"]
+[ext_resource type="Script" uid="uid://cq8ui65dljcss" path="res://Scripts/crt.gd" id="2_geirw"]
+[ext_resource type="PackedScene" uid="uid://blhi8x5ut2a7m" path="res://Scenes/camera.tscn" id="3_hwjxs"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_alxvg"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_geirw"]
+resource_local_to_scene = true
+shader = ExtResource("1_alxvg")
+shader_parameter/tex = SubResource("ViewportTexture_alxvg")
+shader_parameter/mask_type = 5
+shader_parameter/curve = 0.0
+shader_parameter/color_offset = 0.0
+shader_parameter/mask_brightness = 1.0
+shader_parameter/aspect = 0.75
+
+[node name="Intro" type="Node2D" unique_id=1206065485]
+
+[node name="CRT" type="ColorRect" parent="." unique_id=1212938582 node_paths=PackedStringArray("subviewport_node")]
+material = SubResource("ShaderMaterial_geirw")
+offset_right = 360.0
+offset_bottom = 360.0
+script = ExtResource("2_geirw")
+subviewport_node = NodePath("../SubViewport")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=1979616578]
+
+[node name="ColorRect" type="ColorRect" parent="SubViewport" unique_id=1707980011]
+offset_left = -536.0
+offset_top = -520.0
+offset_right = 802.0
+offset_bottom = 830.0
+color = Color(0.05882353, 0.0627451, 0.09019608, 1)
+
+[node name="Camera" parent="." unique_id=970803550 instance=ExtResource("3_hwjxs")]
+position = Vector2(180, 180)

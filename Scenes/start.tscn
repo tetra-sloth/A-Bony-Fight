@@ -9,6 +9,9 @@
 [ext_resource type="Texture2D" uid="uid://llr1ebeh3suh" path="res://Assets/speedometer_fire.png" id="6_iceld"]
 [ext_resource type="Texture2D" uid="uid://1n3rd574d21l" path="res://Assets/speedometer_bone_1.png" id="6_pg4io"]
 [ext_resource type="AudioStream" uid="uid://cookxwjdj5v2k" path="res://Audio/tick.wav" id="7_pg4io"]
+[ext_resource type="Texture2D" uid="uid://d7qohhu2j6yn" path="res://Assets/eleven.png" id="10_qmsyr"]
+[ext_resource type="AudioStream" uid="uid://dud068n4trl4x" path="res://Audio/projectile.wav" id="11_knwj7"]
+[ext_resource type="AudioStream" uid="uid://b6514yvyjwub6" path="res://Audio/fire.wav" id="12_knwj7"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_iceld"]
 viewport_path = NodePath("SubViewport")
@@ -76,7 +79,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("SubViewport/Sprite2D:animation")
+tracks/0/path = NodePath("SubViewport/AnimatedSprite2D:animation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -109,22 +112,82 @@ tracks/2/keys = {
 "update": 1,
 "values": [true]
 }
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SubViewport/Sprite2D2:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(241.00002, 245.00002)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("SubViewport/AudioStreamPlayer:stream")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("7_pg4io")]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("SubViewport/AudioStreamPlayer:pitch_scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.5]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath(".:fire")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("SubViewport/ColorRect:self_modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
 
 [sub_resource type="Animation" id="Animation_pg4io"]
 resource_name = "default"
-length = 1.0000091207116841
+length = 2.1
 step = 0.09090909
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("SubViewport/Sprite2D:animation")
+tracks/0/path = NodePath("SubViewport/AnimatedSprite2D:animation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 1.7),
+"transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [&"default"]
+"values": [&"default", &"fire"]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -133,10 +196,10 @@ tracks/1/path = NodePath("SubViewport/Marker2D:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2, 0.29999998, 0.39999998, 0.49999997, 0.59999996, 0.6999999, 0.79999995, 0.8999999, 1.0000092),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.29999998, 0.39999998, 0.49999997, 0.59999996, 0.6999999, 0.79999995, 0.8999999, 1, 1.3, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [-2.532621, -2.0225773, -1.37201, -0.9407736, -0.53953, -0.24209318, 0.0, 0.4813084, 0.9124807, 1.3420736, 1.8847536]
+"values": [-2.532621, -2.0225773, -1.37201, -0.9407736, -0.53953, -0.24209318, 0.0, 0.4813084, 0.9124807, 1.3420736, 1.8847536, 1.8847536, 2.8290992]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -145,10 +208,70 @@ tracks/2/path = NodePath(".:trigger")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0.1, 0.19999999, 0.29999998, 0.39999998, 0.49999997, 0.59999996, 0.6999999, 0.79999995, 0.8999999, 0.99999994),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0.1, 0.19999999, 0.29999998, 0.39999998, 0.49999997, 0.59999996, 0.6999999, 0.79999995, 0.8999999, 0.99999994, 1.3, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [true, true, true, true, true, true, true, true, true, true]
+"values": [true, true, true, true, true, true, true, true, true, true, true, true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SubViewport/Sprite2D2:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(1.1, 1.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(555, 245.00002), Vector2(241.00002, 245.00002)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("SubViewport/AudioStreamPlayer:stream")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1, 1.4, 1.65),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("7_pg4io"), ExtResource("11_knwj7"), ExtResource("7_pg4io"), ExtResource("12_knwj7")]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("SubViewport/AudioStreamPlayer:pitch_scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 1, 1.2, 1.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.5, 0.3, 0.5, 0.5]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath(".:fire")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 1.5, 1.7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, false, true]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("SubViewport/ColorRect:self_modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 1.9, 2.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_iceld"]
@@ -157,11 +280,12 @@ _data = {
 &"default": SubResource("Animation_pg4io")
 }
 
-[node name="Start" type="Node2D" unique_id=1059806739 node_paths=PackedStringArray("camera", "audio")]
+[node name="Start" type="Node2D" unique_id=1059806739 node_paths=PackedStringArray("camera", "audio", "anim")]
 script = ExtResource("1_o3wvq")
 camera = NodePath("SubViewport/Camera")
 audio = NodePath("SubViewport/AudioStreamPlayer")
 trigger = true
+anim = NodePath("SubViewport/AnimatedSprite2D")
 
 [node name="CRT" type="ColorRect" parent="." unique_id=1016148768 node_paths=PackedStringArray("subviewport_node")]
 material = SubResource("ShaderMaterial_7pwkw")
@@ -183,7 +307,7 @@ offset_bottom = 618.0
 [node name="Camera" parent="SubViewport" unique_id=970803550 instance=ExtResource("4_pg4io")]
 position = Vector2(180, 180)
 
-[node name="Sprite2D" type="AnimatedSprite2D" parent="SubViewport" unique_id=1364103536]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="SubViewport" unique_id=1364103536]
 position = Vector2(180, 180)
 sprite_frames = SubResource("SpriteFrames_s7wsd")
 autoplay = "default"
@@ -199,6 +323,19 @@ texture = ExtResource("6_pg4io")
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="SubViewport" unique_id=396587351]
 stream = ExtResource("7_pg4io")
 pitch_scale = 0.5
+
+[node name="Sprite2D2" type="Sprite2D" parent="SubViewport" unique_id=621487555]
+position = Vector2(241.00002, 245.00002)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("10_qmsyr")
+
+[node name="ColorRect" type="ColorRect" parent="SubViewport" unique_id=508842229]
+self_modulate = Color(1, 1, 1, 0)
+offset_left = -18.0
+offset_top = -20.0
+offset_right = 382.0
+offset_bottom = 377.0
+color = Color(0.0606495, 0.061753765, 0.091329254, 1)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=246970960]
 libraries/ = SubResource("AnimationLibrary_iceld")
