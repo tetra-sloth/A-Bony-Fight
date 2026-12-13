@@ -1,0 +1,129 @@
+[gd_scene format=3 uid="uid://c6ax6vjc01dj7"]
+
+[ext_resource type="Shader" uid="uid://du5d6vr8l711" path="res://Shaders/CRT(no scan lines).gdshader" id="1_ccovl"]
+[ext_resource type="Script" uid="uid://cq8ui65dljcss" path="res://Scripts/crt.gd" id="2_1bamb"]
+[ext_resource type="FontFile" uid="uid://deyujpxrbrl0b" path="res://Fonts/TyePaloon-m12m.ttf" id="3_xelri"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_uah1q"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7emq5"]
+resource_local_to_scene = true
+shader = ExtResource("1_ccovl")
+shader_parameter/tex = SubResource("ViewportTexture_uah1q")
+shader_parameter/mask_type = 5
+shader_parameter/curve = 0.0
+shader_parameter/color_offset = 0.0
+shader_parameter/mask_brightness = 1.0
+shader_parameter/aspect = 0.75
+
+[sub_resource type="Animation" id="Animation_803yc"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SubViewport/ColorRect3:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.05882353, 0.0627451, 0.09019608, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_1wbrc"]
+resource_name = "reveal"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SubViewport/ColorRect3:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.05882353, 0.0627451, 0.09019608, 1), Color(0.05882353, 0.0627451, 0.09019608, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_j6nef"]
+_data = {
+&"RESET": SubResource("Animation_803yc"),
+&"reveal": SubResource("Animation_1wbrc")
+}
+
+[node name="Credits" type="Node2D" unique_id=904357257]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1935054199 node_paths=PackedStringArray("subviewport_node")]
+material = SubResource("ShaderMaterial_7emq5")
+offset_right = 360.0
+offset_bottom = 360.0
+script = ExtResource("2_1bamb")
+subviewport_node = NodePath("../SubViewport")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=1721448978]
+size = Vector2i(360, 360)
+
+[node name="ColorRect2" type="ColorRect" parent="SubViewport" unique_id=1026474893]
+offset_left = -50.0
+offset_top = -39.0
+offset_right = 450.0
+offset_bottom = 439.0
+color = Color(0.05882353, 0.0627451, 0.09019608, 1)
+
+[node name="RichTextLabel3" type="RichTextLabel" parent="SubViewport" unique_id=242818845]
+offset_top = 16.0
+offset_right = 360.0
+offset_bottom = 73.0
+theme_override_fonts/normal_font = ExtResource("3_xelri")
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "CREDITS:"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="SubViewport" unique_id=1508097505]
+offset_top = 114.0
+offset_right = 360.0
+offset_bottom = 171.0
+theme_override_fonts/normal_font = ExtResource("3_xelri")
+theme_override_font_sizes/normal_font_size = 18
+bbcode_enabled = true
+text = "[wave freq=2][color=#00FF00]TetraSloth - Programmer/Game Designer[/color][/wave]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="SubViewport" unique_id=1866184027]
+offset_left = 1.0
+offset_top = 240.0
+offset_right = 361.0
+offset_bottom = 297.0
+theme_override_fonts/normal_font = ExtResource("3_xelri")
+theme_override_font_sizes/normal_font_size = 18
+bbcode_enabled = true
+text = "[tornado][color=#20B2AA]microsccopic - Artist[/color][/tornado]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RichTextLabel4" type="RichTextLabel" parent="SubViewport" unique_id=145143721]
+offset_top = 181.0
+offset_right = 360.0
+offset_bottom = 238.0
+theme_override_fonts/normal_font = ExtResource("3_xelri")
+theme_override_font_sizes/normal_font_size = 18
+bbcode_enabled = true
+text = "[wave][color=#FFB000]melvierce - Artist[/color][/wave]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ColorRect3" type="ColorRect" parent="SubViewport" unique_id=642787247]
+offset_left = -81.0
+offset_top = -57.0
+offset_right = 481.0
+offset_bottom = 457.0
+color = Color(0.05882353, 0.0627451, 0.09019608, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1080992435]
+libraries/ = SubResource("AnimationLibrary_j6nef")
+autoplay = &"reveal"

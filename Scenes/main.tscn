@@ -150,6 +150,18 @@ tracks/8/keys = {
 "update": 0,
 "values": [Vector2(4, 475)]
 }
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("text:visible")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
 
 [sub_resource type="Animation" id="Animation_6iyac"]
 resource_name = "loose"
@@ -275,7 +287,19 @@ tracks/5/keys = {
 "times": PackedFloat32Array(0, 0.99999994, 1.2),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector2(4, 475), Vector2(4, 475), Vector2(4, 267)]
+"values": [Vector2(4, 475), Vector2(4, 475), Vector2(4, 250)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("text:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 1.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_wsu2k"]
@@ -455,3 +479,17 @@ position = Vector2(300, 180)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1701128212]
 libraries/ = SubResource("AnimationLibrary_wsu2k")
+
+[node name="text" type="RichTextLabel" parent="." unique_id=2063866216]
+visible = false
+z_index = 500
+offset_left = 60.0
+offset_top = 324.0
+offset_right = 305.0
+offset_bottom = 352.0
+theme_override_fonts/normal_font = ExtResource("12_6iyac")
+theme_override_font_sizes/normal_font_size = 14
+bbcode_enabled = true
+text = "[pulse]Press Space to continue[/pulse]"
+horizontal_alignment = 1
+vertical_alignment = 1

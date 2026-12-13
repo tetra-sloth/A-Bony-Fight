@@ -6,6 +6,7 @@ extends Node2D
 @export var boss : Area2D
 
 @onready var lost := false
+@onready var won := false
 
 @export var try_count : RichTextLabel
 
@@ -27,10 +28,15 @@ func _process(delta: float) -> void:
 			GlobalVariables.health = 300.0
 			GlobalVariables.hp = 3
 			get_tree().change_scene_to_file("res://Scenes/main.tscn")
+
+	if won:
+		if Input.is_action_just_pressed("ui_accept"):
+			get_tree().change_scene_to_file("res://Scenes/credits.tscn")
 			
 
 
 func win():
+	won = true
 	try_count.text = "[pulse freq=1.0]Tries: %d[/pulse]" % GlobalVariables.tries
 	anim.play("win")
 

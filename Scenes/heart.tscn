@@ -3,14 +3,36 @@
 [ext_resource type="Texture2D" uid="uid://cgvol8yghegq" path="res://Assets/heart_spritesheet.png" id="1_452e1"]
 [ext_resource type="Script" uid="uid://cox5jnpjrmbdg" path="res://Scripts/heart.gd" id="1_jgxw8"]
 [ext_resource type="Shader" uid="uid://catapsj25v13p" path="res://Shaders/hitflash.gdshader" id="1_v4aiu"]
+[ext_resource type="Texture2D" uid="uid://e1ghlceonp7d" path="res://Assets/damaged.png" id="3_4obt7"]
 [ext_resource type="AudioStream" uid="uid://d4nhoph3mvlqw" path="res://Audio/heart.wav" id="4_rycqq"]
 [ext_resource type="Texture2D" uid="uid://b45v0yrwhoq7x" path="res://Assets/blood_splatter.png" id="5_6wkup"]
+[ext_resource type="Texture2D" uid="uid://uuxf8812xyix" path="res://Assets/dying.png" id="5_atbr1"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_m6c2j"]
 resource_local_to_scene = true
 shader = ExtResource("1_v4aiu")
 shader_parameter/hitflash_color = Color(1, 1, 1, 1)
 shader_parameter/hitflash_on = false
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gdh3h"]
+atlas = ExtResource("3_4obt7")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hyv53"]
+atlas = ExtResource("3_4obt7")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3aedr"]
+atlas = ExtResource("3_4obt7")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eekui"]
+atlas = ExtResource("3_4obt7")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wuhaj"]
+atlas = ExtResource("3_4obt7")
+region = Rect2(0, 128, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_v4aiu"]
 atlas = ExtResource("1_452e1")
@@ -32,8 +54,48 @@ region = Rect2(384, 0, 128, 128)
 atlas = ExtResource("1_452e1")
 region = Rect2(0, 128, 128, 128)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_e2c30"]
+atlas = ExtResource("5_atbr1")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oj1bg"]
+atlas = ExtResource("5_atbr1")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pk6lk"]
+atlas = ExtResource("5_atbr1")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ag3ck"]
+atlas = ExtResource("5_atbr1")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ipi5b"]
+atlas = ExtResource("5_atbr1")
+region = Rect2(0, 128, 128, 128)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_s7wsd"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gdh3h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hyv53")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3aedr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eekui")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wuhaj")
+}],
+"loop": 1,
+"name": &"damaged",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_v4aiu")
@@ -53,6 +115,26 @@ animations = [{
 "loop": 1,
 "name": &"default",
 "speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e2c30")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oj1bg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pk6lk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ag3ck")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ipi5b")
+}],
+"loop": 1,
+"name": &"dying",
+"speed": 5.0
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_s7wsd"]
@@ -124,19 +206,20 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="Heart" type="Area2D" unique_id=1125019149 node_paths=PackedStringArray("anim", "audio", "splatter")]
+[node name="Heart" type="Area2D" unique_id=1125019149 node_paths=PackedStringArray("anim", "audio", "heart_sprite", "splatter")]
 z_index = 200
 script = ExtResource("1_jgxw8")
 anim = NodePath("AnimationPlayer")
 audio = NodePath("AudioStreamPlayer")
+heart_sprite = NodePath("AnimatedSprite2D")
 splatter = NodePath("Hurt")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=497742438]
 material = SubResource("ShaderMaterial_m6c2j")
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_s7wsd")
+animation = &"dying"
 autoplay = "default"
-frame_progress = 0.1565513
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=115506523]
 shape = SubResource("CircleShape2D_s7wsd")
