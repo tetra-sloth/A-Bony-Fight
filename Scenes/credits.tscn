@@ -113,7 +113,7 @@ offset_bottom = 238.0
 theme_override_fonts/normal_font = ExtResource("3_xelri")
 theme_override_font_sizes/normal_font_size = 18
 bbcode_enabled = true
-text = "[wave][color=#FFB000]melvierce - Artist[/color][/wave]"
+text = "[pulse][color=#FFB000]melvierce - Artist[/color][/pulse]"
 horizontal_alignment = 1
 vertical_alignment = 1
 

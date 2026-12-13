@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 #@export var speed = 200
 
-var angular_velocity := 6.0
+var angular_velocity := 6.3
 var radius := 30
 @onready var pivot := get_viewport_rect().size / 2.0
 var angle := 0.0

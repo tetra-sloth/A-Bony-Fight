@@ -17,7 +17,7 @@ func _ready() -> void:
 	self.scale = Vector2(0.8, 0.8) #for some reason it doesnt work unless manually set
 	tween = get_tree().create_tween()
 	self.rotation = randi_range(-360, 360)
-	tween.tween_property(self, "scale", Vector2(0.3, 0.3), 1.0).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_CUBIC)
+	tween.tween_property(self, "scale", Vector2(0.3, 0.3), 1.3).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_CUBIC)
 	audio.play()
 	await tween.finished
 	if get_tree().get_nodes_in_group("Boss").size() > 0:
