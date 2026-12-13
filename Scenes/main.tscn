@@ -138,6 +138,18 @@ tracks/7/keys = {
 "update": 0,
 "values": [Vector2(0, 407)]
 }
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("SubViewport/Tries:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(4, 475)]
+}
 
 [sub_resource type="Animation" id="Animation_6iyac"]
 resource_name = "loose"
@@ -192,6 +204,7 @@ tracks/3/keys = {
 
 [sub_resource type="Animation" id="Animation_jkdf5"]
 resource_name = "win"
+length = 1.2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -252,6 +265,18 @@ tracks/4/keys = {
 "update": 0,
 "values": [Vector2(74, -172), Vector2(74, -172), Vector2(74, 51)]
 }
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("SubViewport/Tries:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.99999994, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(4, 475), Vector2(4, 475), Vector2(4, 267)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_wsu2k"]
 _data = {
@@ -260,11 +285,12 @@ _data = {
 &"win": SubResource("Animation_jkdf5")
 }
 
-[node name="Main" type="Node2D" unique_id=371546970 node_paths=PackedStringArray("health_bar", "anim", "boss")]
+[node name="Main" type="Node2D" unique_id=371546970 node_paths=PackedStringArray("health_bar", "anim", "boss", "try_count")]
 script = ExtResource("1_d1ilt")
 health_bar = NodePath("SubViewport/TextureProgressBar")
 anim = NodePath("AnimationPlayer")
 boss = NodePath("SubViewport/Boss")
+try_count = NodePath("SubViewport/Tries")
 
 [node name="CRT" type="ColorRect" parent="." unique_id=485899941 node_paths=PackedStringArray("subviewport_node")]
 material = SubResource("ShaderMaterial_s7wsd")
@@ -275,6 +301,19 @@ subviewport_node = NodePath("../SubViewport")
 
 [node name="SubViewport" type="SubViewport" parent="." unique_id=704369403]
 size = Vector2i(360, 360)
+
+[node name="Tries" type="RichTextLabel" parent="SubViewport" unique_id=1640747897]
+z_index = 500
+offset_left = 4.0
+offset_top = 475.0
+offset_right = 214.0
+offset_bottom = 549.0
+theme_override_fonts/normal_font = ExtResource("12_6iyac")
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "[pulse freq=1.0]Tries: n[/pulse]"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="BG" type="ColorRect" parent="SubViewport" unique_id=568173734]
 material = SubResource("ShaderMaterial_s7rlf")

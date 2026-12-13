@@ -4,7 +4,7 @@ extends Area2D
 
 @export var audio : AudioStreamPlayer
 
-const speed := 100.0
+const speed := 140.0
 
 var can_move := true
 

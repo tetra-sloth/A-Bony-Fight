@@ -7,6 +7,8 @@ extends Node2D
 
 @onready var lost := false
 
+@export var try_count : RichTextLabel
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
@@ -29,8 +31,10 @@ func _process(delta: float) -> void:
 
 
 func win():
+	try_count.text = "[pulse freq=1.0]Tries: %d[/pulse]" % GlobalVariables.tries
 	anim.play("win")
 
 func lose():
+	GlobalVariables.tries += 1
 	anim.play("loose")
 	lost = true

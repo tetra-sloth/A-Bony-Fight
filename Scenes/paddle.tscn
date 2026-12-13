@@ -1,7 +1,16 @@
 [gd_scene format=3 uid="uid://b4yqt20fg36v4"]
 
 [ext_resource type="Script" uid="uid://biodko6csqrir" path="res://Scripts/paddle.gd" id="1_krcey"]
-[ext_resource type="Texture2D" uid="uid://cab232tdqmlov" path="res://Assets/annular_sector.png" id="2_krcey"]
+[ext_resource type="Shader" uid="uid://bov0dmdyyjtao" path="res://Shaders/outline.gdshader" id="2_fe6ia"]
+[ext_resource type="Texture2D" uid="uid://cshldrqnnx85p" path="res://Assets/shield.png" id="2_krcey"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5c43x"]
+shader = ExtResource("2_fe6ia")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/width = 1.0
+shader_parameter/pattern = 0
+shader_parameter/inside = false
+shader_parameter/add_margins = true
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s7wsd"]
 size = Vector2(6, 24)
@@ -11,6 +20,7 @@ z_index = 4
 script = ExtResource("1_krcey")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=748580768]
+material = SubResource("ShaderMaterial_5c43x")
 rotation = -1.5707964
 texture = ExtResource("2_krcey")
 

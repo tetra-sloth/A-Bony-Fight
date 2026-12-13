@@ -1,3 +1,9 @@
 [gd_scene format=3 uid="uid://bbaekccykogxy"]
 
+[ext_resource type="AudioStream" uid="uid://cukuf1o0f5wdr" path="res://Audio/13 - Decisive Battle 1 - Don't Be Afraid.wav" id="1_qxpp0"]
+[ext_resource type="Script" uid="uid://dbaf681j4bo6y" path="res://Scripts/music.gd" id="2_476t3"]
+
 [node name="Music" type="AudioStreamPlayer" unique_id=1628831935]
+stream = ExtResource("1_qxpp0")
+volume_db = -10.0
+script = ExtResource("2_476t3")
