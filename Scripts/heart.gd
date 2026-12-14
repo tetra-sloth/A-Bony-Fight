@@ -13,6 +13,7 @@ extends Area2D
 func _ready() -> void:
 	heart_sprite.animation = "default"
 
+
 func hit():
 	camera.shake(7, 10.0)
 	audio.pitch_scale = randf_range(0.6, 1.0)
@@ -20,7 +21,8 @@ func hit():
 	splatter.visible = true
 	splatter.play("default")
 	anim.play("hitflash")
-	GlobalVariables.hp -= 1
+	if not GlobalVariables.loss_win:
+		GlobalVariables.hp -= 1
 	if GlobalVariables.hp == 2:
 		heart_sprite.animation = "damaged"
 	elif GlobalVariables.hp <= 1:
