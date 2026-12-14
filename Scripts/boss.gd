@@ -202,6 +202,8 @@ func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Player"):
 		can_move = false
 		camera.shake(20.0, 2.0)
+		audio.stream = preload("res://Audio/Boom.wav")
+		audio.play()
 		await get_tree().create_timer(0.5).timeout
 		scene_handler.win()
 
@@ -209,6 +211,10 @@ func _on_body_entered(body: Node2D) -> void:
 func _on_area_entered(area: Area2D) -> void:
 	if area.is_in_group("Core"):
 		can_move = false
+		GlobalVariables.loss_win = true
 		camera.shake(20.0, 2.0)
+		audio.stream = preload("res://Audio/Boom.wav")
+		audio.play()
 		await get_tree().create_timer(0.5).timeout
+		get_tree().get_first_node_in_group("Core").hit()
 		scene_handler.lose()

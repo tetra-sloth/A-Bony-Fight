@@ -153,7 +153,7 @@ tracks/8/keys = {
 tracks/9/type = "value"
 tracks/9/imported = false
 tracks/9/enabled = true
-tracks/9/path = NodePath("text:visible")
+tracks/9/path = NodePath("SubViewport/text:visible")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
@@ -292,7 +292,7 @@ tracks/5/keys = {
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("text:visible")
+tracks/6/path = NodePath("SubViewport/text:visible")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
@@ -474,13 +474,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("14_jkdf5")
 
-[node name="Final" type="Marker2D" parent="." unique_id=1136609364]
-position = Vector2(300, 180)
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1701128212]
-libraries/ = SubResource("AnimationLibrary_wsu2k")
-
-[node name="text" type="RichTextLabel" parent="." unique_id=2063866216]
+[node name="text" type="RichTextLabel" parent="SubViewport" unique_id=2063866216]
 visible = false
 z_index = 500
 offset_left = 60.0
@@ -493,3 +487,9 @@ bbcode_enabled = true
 text = "[pulse]Press Space to continue[/pulse]"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Final" type="Marker2D" parent="." unique_id=1136609364]
+position = Vector2(300, 180)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1701128212]
+libraries/ = SubResource("AnimationLibrary_wsu2k")

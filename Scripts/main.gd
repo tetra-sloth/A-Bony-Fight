@@ -25,6 +25,7 @@ func _process(delta: float) -> void:
 			
 	if lost:
 		if Input.is_action_just_pressed("restart"):
+			GlobalVariables.loss_win = false
 			GlobalVariables.health = 300.0
 			GlobalVariables.hp = 3
 			get_tree().change_scene_to_file("res://Scenes/main.tscn")
